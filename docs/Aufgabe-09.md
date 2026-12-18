@@ -29,6 +29,8 @@ Dateien: `.github/workflows/release.yml` (Tag), `.github/workflows/snapshot.yml`
 - `snapshot.yml` prüft zuerst, dass die POM-Version auf `-SNAPSHOT` endet (`help:evaluate`), sonst bricht es ab. So kann nie versehentlich ein Release von `main` überschrieben werden.
 - Releases sind unveränderlich (ein zweiter Deploy derselben Version liefert `409 Conflict`), SNAPSHOTs werden bewusst überschrieben.
 
-## TODO (Konsument aktualisieren)
+## Konsument aktualisieren
 
-`trackzilla-reporting` (Aufgabe 07) auf `1.0.1` aktualisieren und mit `-U` bauen – siehe Aufgabe 07.
+`trackzilla-reporting` (Aufgabe 07) auf `1.0.1` gesetzt und mit `-U` gebaut: `trackzilla-common-1.0.1.jar` wird aus GitHub Packages geladen, der Test ist grün.
+
+![Konsument](img/09-konsument.png)
