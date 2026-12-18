@@ -74,6 +74,14 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- Plugin 3.3.3 spricht Docker-API 1.24; Docker Engine 29 verlangt >= 1.44 -> neueres Plugin (App bleibt Boot 3.3.3) -->
+                <version>3.5.8</version>
+                <configuration>
+                    <image>
+                        <!-- Image-Namen müssen kleingeschrieben sein -> expliziter Name (ghcr.io-tauglich) -->
+                        <name>ghcr.io/rtinase/trackzilla-ticket-management:${project.version}</name>
+                    </image>
+                </configuration>
             </plugin>
         </plugins>
     </build>
