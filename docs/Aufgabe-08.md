@@ -16,9 +16,12 @@ Datei: `.github/workflows/build.yml`
 
 1. **Grün:** alle Module + Tests auf Java 17 und 21 (`build` ≈ 1,5–1,8 min).
 2. **Rot:** in PR #1 (`test/broken-test`) wurde in `trackzilla-common` der Test `PersonDtoTest` absichtlich falsch gemacht → beide Jobs schlagen fehl (nach ≈ 20 s, weil `trackzilla-common` zuerst gebaut wird und der Build dort abbricht). Der PR wurde nicht gemergt.
-3. **Branch-Protection** (Require status checks `build (Java 17)` / `build (Java 21)`): _siehe Hinweis unten._
+3. **Branch-Protection** auf `main` (Require status checks: `build (Java 17)`, `build (Java 21)`): Der PR mit dem roten Test hat den Status `BLOCKED` und kann nicht gemergt werden. (Dafür musste das Repository öffentlich sein: im kostenlosen Plan gibt es Branch-Protection nur für öffentliche Repositories.)
 
-> **Hinweis Branch-Protection:** Auf einem **privaten** Repository im kostenlosen GitHub-Plan ist die Branch-Protection nicht verfügbar (`403 Upgrade to GitHub Pro or make this repository public`). Sie lässt sich erst aktivieren, wenn das Repository öffentlich ist (Settings → Branches → *Add rule* für `main` → *Require status checks to pass* → `build (Java 17)`, `build (Java 21)`).
+![Workflow-Übersicht auf GitHub](img/gh-actions.png)
+![Roter Lauf](img/gh-run-red.png)
+![PR blockiert](img/gh-pr1.png)
+![Branch-Protection](img/08-protection.png)
 
 ## Laufzeit mit und ohne Cache (Build-Schritt, Java 17)
 

@@ -15,6 +15,10 @@ Dateien: `.github/workflows/release.yml` (Tag), `.github/workflows/snapshot.yml`
 
 ![Tag, Läufe, Release, Packages](img/09-release.png)
 
+![Releases auf GitHub](img/gh-releases.png)
+![Packages auf GitHub](img/gh-packages.png)
+![Tags](img/gh-tags.png)
+
 ## Ablaufdiagramm
 
 ![Ablauf](img/09-ablauf.png)
