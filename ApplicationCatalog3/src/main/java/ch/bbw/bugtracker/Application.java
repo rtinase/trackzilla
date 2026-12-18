@@ -1,5 +1,7 @@
 package ch.bbw.bugtracker;
 
+import ch.clip.trackzilla.common.PersonDto;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -19,11 +21,9 @@ public class Application {
     @Column(name = "owner_id", nullable = false)
     private Integer owner_id;
 
+    /** Besitzer als gemeinsamer PersonDto (nicht persistiert, Teil von trackzilla-common). */
     @Transient
-    private String ownerName;
-
-    @Transient
-    private String ownerRole;
+    private PersonDto owner = new PersonDto();
 
     public Application() {
     }
@@ -41,8 +41,8 @@ public class Application {
         this.name = name;
         this.owner_id = owner_id;
         this.description = description;
-        this.ownerRole = ownerRole;
-        this.ownerName = ownerName;
+        setOwnerRole(ownerRole);
+        setOwnerName(ownerName);
     }
 
     public Integer getId() {
@@ -84,24 +84,36 @@ public class Application {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", owner=" + owner_id +
-                ", ownerName='" + ownerName + '\'' +
+                ", ownerName='" + getOwnerName() + '\'' +
                 ", description='" + description + '\'' +
                 '}';
     }
 
+    @JsonIgnore
+    public PersonDto getOwner() {
+        return owner;
+    }
+
+    public void setOwner(PersonDto owner) {
+        this.owner = owner;
+    }
+
+    // REST-Antwort unverändert: weiterhin "ownerName" und "ownerRole" als Strings
     public void setOwnerName(String name) {
-        this.ownerName = name;
+        String[] parts = name == null ? new String[0] : name.trim().split("\\s+", 2);
+        owner.setFirstName(parts.length > 0 ? parts[0] : null);
+        owner.setLastName(parts.length > 1 ? parts[1] : null);
     }
 
     public String getOwnerName() {
-        return ownerName;
+        return owner.fullName().isEmpty() ? null : owner.fullName();
     }
 
     public void setOwnerRole(String role) {
-        this.ownerRole = role;
+        owner.setRole(role);
     }
 
     public String getOwnerRole() {
-        return ownerRole;
+        return owner.getRole();
     }
 }
