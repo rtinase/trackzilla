@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>ch.clip</groupId>
+        <artifactId>bugtracker</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>trackzilla-common</artifactId>
+    <packaging>jar</packaging>
+    <name>trackzilla-common</name>
+    <description>Gemeinsame DTOs (PersonDto, TicketDto, ErrorResponse) als Bibliotheks-JAR</description>
+
+    <dependencies>
+        <!-- nur zur Compile-Zeit für Annotationen; die Services bringen die Implementierung selbst mit -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Bewusst KEIN spring-boot-maven-plugin: repackage würde ein Fat-JAR (BOOT-INF/) bauen,
+         das als Bibliothek nicht einbindbar ist. -->
+</project>
