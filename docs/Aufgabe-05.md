@@ -21,3 +21,5 @@ Wird ein Feld **entfernt** (oder umbenannt), kompiliert der Code der Konsumenten
 ## Warum darf ein Release nie überschrieben werden, ein SNAPSHOT schon?
 
 Ein Release (`1.0.0`) ist ein unveränderlicher Stand: Builds und Caches (lokales Repo, CI, andere Teams) verlassen sich darauf, dass `1.0.0` immer **dasselbe** JAR ist (Reproduzierbarkeit, Nachvollziehbarkeit, Sicherheit). Würde man es überschreiben, hätten zwei Entwickler mit gleicher Version unterschiedlichen Code, und Maven lädt eine einmal gecachte Release-Version nicht neu. Ein SNAPSHOT (`1.1.0-SNAPSHOT`) bedeutet «Arbeitsstand, kann sich ändern»: Maven prüft ihn regelmässig neu (bzw. mit `-U`), das Überschreiben ist erwartet.
+
+![Commits auf GitHub](img/gh-commits.png)
