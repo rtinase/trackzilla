@@ -46,7 +46,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            --title "TrackZilla $GITHUB_REF_NAME" --generate-notes \
-            UserManagement3/target/*.jar TicketManagement3/target/*.jar \
-            ApplicationCatalog3/target/*.jar eureka-server/target/*.jar api-gateway/target/*.jar
+          gh release create "$GITHUB_REF_NAME" --title "TrackZilla $GITHUB_REF_NAME" --generate-notes
+          # grosse Fat-JARs einzeln hochladen, mit Wiederholung (Upload kann bei ~80 MB in einen Timeout laufen)
+          for f in UserManagement3 TicketManagement3 ApplicationCatalog3 eureka-server api-gateway; do
+            for try in 1 2 3; do
+              gh release upload "$GITHUB_REF_NAME" $f/target/*.jar --clobber && break
+              echo "Upload $f fehlgeschlagen (Versuch $try), neuer Versuch"; sleep 10
+            done
+          done
