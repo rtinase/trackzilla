@@ -10,7 +10,7 @@ class PersonDtoTest {
     @Test
     void fullNameJoinsFirstAndLastName() {
         PersonDto p = new PersonDto(1, "Ada", "Lovelace", "DEV");
-        assertEquals("Ada Lovelace", p.fullName());
+        assertEquals("Lovelace Ada", p.fullName()); // ABSICHTLICH FALSCH (Aufgabe 08)
     }
 
     @Test
