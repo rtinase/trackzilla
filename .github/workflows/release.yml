@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+# minimale Rechte: Release anlegen (contents) und Package veröffentlichen (packages)
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+          # schreibt ~/.m2/settings.xml mit <server><id>github</id>… (kein persönliches Token!)
+          server-id: github
+          server-username: ${{ github.actor }}
+          server-password: ${{ secrets.GITHUB_TOKEN }}
+
+      # v1.0.1 -> 1.0.1 (Shell-Substitution: führendes "v" entfernen)
+      - name: Set version from tag
+        run: ./mvnw -B versions:set -DnewVersion=${GITHUB_REF_NAME#v} -DgenerateBackupPoms=false
+
+      - name: Build and test (all modules)
+        run: ./mvnw -B verify
+
+      # nur die Library (und ihr Parent, -am) ins Repository; Fat-JARs sind maven.deploy.skip
+      - name: Deploy trackzilla-common to GitHub Packages
+        run: ./mvnw -B -pl trackzilla-common -am deploy -DskipTests
+
+      - name: Create GitHub Release with service JARs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "TrackZilla $GITHUB_REF_NAME" --generate-notes \
+            UserManagement3/target/*.jar TicketManagement3/target/*.jar \
+            ApplicationCatalog3/target/*.jar eureka-server/target/*.jar api-gateway/target/*.jar

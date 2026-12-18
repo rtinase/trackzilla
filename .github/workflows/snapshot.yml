@@ -1,0 +1,35 @@
+name: Snapshot
+
+# Erweiterung Aufgabe 09: bei jedem Push auf main wird die SNAPSHOT-Version veröffentlicht.
+# Releases laufen NUR über release.yml (Tag v*) – getrennte Trigger, getrennte Workflows.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+          server-id: github
+          server-username: ${{ github.actor }}
+          server-password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Sicherheitsnetz: nur deployen, wenn die Version im POM ein SNAPSHOT ist
+      - name: Check version is a SNAPSHOT
+        run: |
+          V=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "Version: $V"
+          [[ "$V" == *-SNAPSHOT ]] || { echo "Keine SNAPSHOT-Version, Abbruch"; exit 1; }
+
+      - name: Deploy SNAPSHOT
+        run: ./mvnw -B -pl trackzilla-common -am deploy
