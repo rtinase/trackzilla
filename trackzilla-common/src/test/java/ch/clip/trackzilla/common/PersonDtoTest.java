@@ -24,4 +24,12 @@ class PersonDtoTest {
         assertEquals(new PersonDto(1, "A", "B", "R"), new PersonDto(1, "A", "B", "R"));
         assertNotEquals(new PersonDto(1, "A", "B", "R"), new PersonDto(2, "A", "B", "R"));
     }
+
+    @Test
+    void emailIsOptional() {
+        PersonDto p = new PersonDto(1, "Ada", "Lovelace", "DEV");
+        assertEquals(null, p.getEmail());
+        p.setEmail("ada@example.org");
+        assertEquals("ada@example.org", p.getEmail());
+    }
 }
