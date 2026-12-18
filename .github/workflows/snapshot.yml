@@ -21,8 +21,8 @@ jobs:
           java-version: 17
           cache: maven
           server-id: github
-          server-username: ${{ github.actor }}
-          server-password: ${{ secrets.GITHUB_TOKEN }}
+          server-username: GITHUB_ACTOR   # Name der Umgebungsvariable (nicht der Wert!)
+          server-password: GITHUB_TOKEN
 
       # Sicherheitsnetz: nur deployen, wenn die Version im POM ein SNAPSHOT ist
       - name: Check version is a SNAPSHOT
@@ -32,4 +32,7 @@ jobs:
           [[ "$V" == *-SNAPSHOT ]] || { echo "Keine SNAPSHOT-Version, Abbruch"; exit 1; }
 
       - name: Deploy SNAPSHOT
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./mvnw -B -pl trackzilla-common -am deploy

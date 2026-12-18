@@ -22,9 +22,11 @@ jobs:
           java-version: 17
           cache: maven
           # schreibt ~/.m2/settings.xml mit <server><id>github</id>… (kein persönliches Token!)
+          # ACHTUNG: server-username/-password sind NAMEN von Umgebungsvariablen, nicht die Werte.
+          # Die Werte (github.actor, GITHUB_TOKEN) kommen als env beim Deploy-Schritt.
           server-id: github
-          server-username: ${{ github.actor }}
-          server-password: ${{ secrets.GITHUB_TOKEN }}
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       # v1.0.1 -> 1.0.1 (Shell-Substitution: führendes "v" entfernen)
       - name: Set version from tag
@@ -35,6 +37,9 @@ jobs:
 
       # nur die Library (und ihr Parent, -am) ins Repository; Fat-JARs sind maven.deploy.skip
       - name: Deploy trackzilla-common to GitHub Packages
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./mvnw -B -pl trackzilla-common -am deploy -DskipTests
 
       - name: Create GitHub Release with service JARs
