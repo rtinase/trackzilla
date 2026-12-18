@@ -11,6 +11,11 @@
     <artifactId>api-gateway</artifactId>
     <name>api-gateway</name>
     <description>API-Gateway (Spring Cloud Gateway) vor den TrackZilla-Services</description>
+    <properties>
+        <!-- Fat-JARs (Microservices) werden nicht ins Maven-Repository veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>

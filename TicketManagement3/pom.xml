@@ -11,6 +11,11 @@
     <artifactId>TicketManagement3</artifactId>
     <name>TicketManagement3</name>
     <description>TicketManagement3</description>
+    <properties>
+        <!-- Fat-JARs (Microservices) werden nicht ins Maven-Repository veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>ch.clip</groupId>

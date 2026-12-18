@@ -11,6 +11,11 @@
     <artifactId>eureka-server</artifactId>
     <name>eureka-server</name>
     <description>Eureka Service Registry</description>
+    <properties>
+        <!-- Fat-JARs (Microservices) werden nicht ins Maven-Repository veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>

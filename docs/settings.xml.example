@@ -1,0 +1,10 @@
+<!-- Vorlage für ~/.m2/settings.xml  (NIEMALS mit echtem Token ins Repository committen!) -->
+<settings>
+  <servers>
+    <server>
+      <id>github</id>               <!-- = <id> in distributionManagement / <repository> -->
+      <username>rtinase</username>
+      <password>GITHUB_PAT_HIER_EINTRAGEN</password> <!-- Classic PAT: write:packages, read:packages -->
+    </server>
+  </servers>
+</settings>

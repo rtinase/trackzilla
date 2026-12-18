@@ -11,6 +11,11 @@
     <artifactId>UserManagement3</artifactId>
     <name>UserManagement3</name>
     <description>UserManagement3</description>
+    <properties>
+        <!-- Fat-JARs (Microservices) werden nicht ins Maven-Repository veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>ch.clip</groupId>

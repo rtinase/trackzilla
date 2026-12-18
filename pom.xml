@@ -17,6 +17,20 @@
     <name>TrackZilla Parent</name>
     <description>Parent-POM des TrackZilla-Multi-Modul-Projekts (Versionen zentral)</description>
 
+    <!-- Remote-Repository: GitHub Packages. <id> muss mit <server><id> in ~/.m2/settings.xml übereinstimmen -->
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages rtinase/trackzilla</name>
+            <url>https://maven.pkg.github.com/rtinase/trackzilla</url>
+        </repository>
+        <snapshotRepository>
+            <id>github</id>
+            <name>GitHub Packages rtinase/trackzilla</name>
+            <url>https://maven.pkg.github.com/rtinase/trackzilla</url>
+        </snapshotRepository>
+    </distributionManagement>
+
     <modules>
         <module>trackzilla-common</module>
         <module>eureka-server</module>
